@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Recipe Video Automation</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header__content">
+            <div class="header__brand">
+                <h1>🍳 YouTube Recipe Video Automation</h1>
+            </div>
+            <div class="header__user">
+                <div class="user-profile">
+                    <div class="user-profile__avatar">JD</div>
+                    <div class="user-profile__info">
+                        <span class="user-profile__name">John Doe</span>
+                        <span class="user-profile__role">Recipe Creator</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <nav class="sidebar__nav">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <span class="nav-item__icon">📊</span>
+                    <span class="nav-item__text">Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-page="sheets-setup">
+                    <span class="nav-item__icon">📊</span>
+                    <span class="nav-item__text">Google Sheets Setup</span>
+                </a>
+                <a href="#" class="nav-item" data-page="recipe-management">
+                    <span class="nav-item__icon">🍽️</span>
+                    <span class="nav-item__text">Recipe Management</span>
+                </a>
+                <a href="#" class="nav-item" data-page="video-generation">
+                    <span class="nav-item__icon">🎬</span>
+                    <span class="nav-item__text">Video Generation</span>
+                </a>
+                <a href="#" class="nav-item" data-page="youtube-integration">
+                    <span class="nav-item__icon">📺</span>
+                    <span class="nav-item__text">YouTube Integration</span>
+                </a>
+                <a href="#" class="nav-item" data-page="analytics">
+                    <span class="nav-item__icon">📈</span>
+                    <span class="nav-item__text">Analytics</span>
+                </a>
+                <a href="#" class="nav-item" data-page="settings">
+                    <span class="nav-item__icon">⚙️</span>
+                    <span class="nav-item__text">Settings</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Page -->
+            <div id="dashboard" class="page active">
+                <div class="page__header">
+                    <h2>Dashboard</h2>
+                    <p class="page__subtitle">Welcome back! Here's what's happening with your recipe videos.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-card__icon">📝</div>
+                        <div class="stat-card__content">
+                            <h3 class="stat-card__number">47</h3>
+                            <p class="stat-card__label">Total Recipes</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card__icon">🎬</div>
+                        <div class="stat-card__content">
+                            <h3 class="stat-card__number">3</h3>
+                            <p class="stat-card__label">Videos Generated Today</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card__icon">⏳</div>
+                        <div class="stat-card__content">
+                            <h3 class="stat-card__number">5</h3>
+                            <p class="stat-card__label">Pending Uploads</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card__icon">✅</div>
+                        <div class="stat-card__content">
+                            <h3 class="stat-card__number">96%</h3>
+                            <p class="stat-card__label">Success Rate</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Quick Actions</h3>
+                            <div class="quick-actions">
+                                <button class="btn btn--primary" onclick="navigateTo('recipe-management')">Import New Recipes</button>
+                                <button class="btn btn--secondary" onclick="navigateTo('video-generation')">Generate Videos</button>
+                                <button class="btn btn--outline" onclick="navigateTo('youtube-integration')">Upload to YouTube</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Recent Activity</h3>
+                            <div class="activity-feed">
+                                <div class="activity-item">
+                                    <div class="activity-item__icon success">✅</div>
+                                    <div class="activity-item__content">
+                                        <p><strong>Classic Spaghetti Carbonara</strong> uploaded to YouTube</p>
+                                        <span class="activity-item__time">2 hours ago</span>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-item__icon processing">🎬</div>
+                                    <div class="activity-item__content">
+                                        <p><strong>Chocolate Chip Cookies</strong> video generation in progress</p>
+                                        <span class="activity-item__time">4 hours ago</span>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-item__icon success">📝</div>
+                                    <div class="activity-item__content">
+                                        <p><strong>3 new recipes</strong> imported from Google Sheets</p>
+                                        <span class="activity-item__time">6 hours ago</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Google Sheets Setup Page -->
+            <div id="sheets-setup" class="page">
+                <div class="page__header">
+                    <h2>Google Sheets Setup</h2>
+                    <p class="page__subtitle">Connect your Google Sheets to import recipes automatically.</p>
+                </div>
+
+                <div class="setup-grid">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Connection Status</h3>
+                            <div class="connection-status connected">
+                                <div class="status-indicator"></div>
+                                <span>Connected to Google Sheets API</span>
+                            </div>
+                            <div class="connected-sheet">
+                                <h4>Connected Spreadsheet</h4>
+                                <div class="sheet-info">
+                                    <span class="sheet-name">🍳 My Recipe Collection</span>
+                                    <span class="sheet-id">1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms</span>
+                                    <div class="sheet-actions">
+                                        <button class="btn btn--sm btn--secondary">Sync Now</button>
+                                        <button class="btn btn--sm btn--outline">Disconnect</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>API Configuration</h3>
+                            <form class="config-form">
+                                <div class="form-group">
+                                    <label class="form-label">Client ID</label>
+                                    <input type="text" class="form-control" value="your-client-id.googleusercontent.com" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Client Secret</label>
+                                    <input type="password" class="form-control" value="••••••••••••••••" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Spreadsheet ID</label>
+                                    <input type="text" class="form-control" value="1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms">
+                                </div>
+                                <button type="button" class="btn btn--primary">Update Configuration</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card__body">
+                        <h3>Setup Instructions</h3>
+                        <div class="instructions">
+                            <div class="instruction-step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Create Google Cloud Project</h4>
+                                    <p>Go to Google Cloud Console and create a new project for your recipe automation.</p>
+                                </div>
+                            </div>
+                            <div class="instruction-step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Enable APIs</h4>
+                                    <p>Enable both Google Sheets API and Google Drive API in your project.</p>
+                                </div>
+                            </div>
+                            <div class="instruction-step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>Download Template</h4>
+                                    <p>Use our sample spreadsheet template to format your recipes correctly.</p>
+                                    <a href="#" class="btn btn--sm btn--outline" target="_blank">Download Template</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recipe Management Page -->
+            <div id="recipe-management" class="page">
+                <div class="page__header">
+                    <h2>Recipe Management</h2>
+                    <div class="page__actions">
+                        <button class="btn btn--primary" id="import-recipes-btn">Import from Sheets</button>
+                        <button class="btn btn--secondary" id="bulk-actions-btn">Bulk Actions</button>
+                    </div>
+                </div>
+
+                <div class="recipes-controls">
+                    <div class="search-filter">
+                        <input type="text" class="form-control search-input" placeholder="Search recipes...">
+                        <select class="form-control filter-select">
+                            <option value="">All Status</option>
+                            <option value="imported">Imported</option>
+                            <option value="processing">Processing</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="recipes-grid" id="recipes-grid">
+                    <!-- Recipe cards will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Video Generation Page -->
+            <div id="video-generation" class="page">
+                <div class="page__header">
+                    <h2>Video Generation</h2>
+                    <p class="page__subtitle">Create engaging cooking videos from your recipes.</p>
+                </div>
+
+                <div class="generation-layout">
+                    <div class="generation-settings">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Recipe Selection</h3>
+                                <div class="form-group">
+                                    <label class="form-label">Choose Recipe</label>
+                                    <select class="form-control" id="recipe-select">
+                                        <option value="">Select a recipe...</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Video Settings</h3>
+                                <div class="form-group">
+                                    <label class="form-label">Template Style</label>
+                                    <select class="form-control" id="template-select">
+                                        <!-- Options populated by JS -->
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Voice Selection</label>
+                                    <select class="form-control" id="voice-select">
+                                        <!-- Options populated by JS -->
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Video Resolution</label>
+                                    <select class="form-control">
+                                        <option value="1080p">1080p (Full HD)</option>
+                                        <option value="720p">720p (HD)</option>
+                                        <option value="480p">480p (SD)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Background Music</label>
+                                    <select class="form-control">
+                                        <option value="upbeat">Upbeat & Energetic</option>
+                                        <option value="calm">Calm & Relaxing</option>
+                                        <option value="none">No Background Music</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="generation-preview">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Preview</h3>
+                                <div class="video-preview">
+                                    <div class="preview-placeholder">
+                                        <span>🎬</span>
+                                        <p>Select a recipe to see preview</p>
+                                    </div>
+                                </div>
+                                <div class="generation-actions">
+                                    <button class="btn btn--primary btn--full-width" id="generate-video-btn" disabled>Generate Video</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Generation Queue</h3>
+                                <div class="generation-queue" id="generation-queue">
+                                    <div class="queue-item processing">
+                                        <div class="queue-item__info">
+                                            <h4>Chocolate Chip Cookies</h4>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 65%;"></div>
+                                            </div>
+                                            <span class="progress-text">Processing... 65%</span>
+                                        </div>
+                                        <div class="queue-item__actions">
+                                            <button class="btn btn--sm btn--outline">Cancel</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- YouTube Integration Page -->
+            <div id="youtube-integration" class="page">
+                <div class="page__header">
+                    <h2>YouTube Integration</h2>
+                    <p class="page__subtitle">Connect to YouTube and manage your video uploads.</p>
+                </div>
+
+                <div class="youtube-layout">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Channel Connection</h3>
+                            <div class="youtube-status connected">
+                                <div class="channel-info">
+                                    <div class="channel-avatar">DC</div>
+                                    <div class="channel-details">
+                                        <h4>Delicious Home Cooking</h4>
+                                        <p>Connected successfully</p>
+                                    </div>
+                                </div>
+                                <button class="btn btn--outline">Reconnect</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Upload Settings</h3>
+                            <form class="upload-settings-form">
+                                <div class="form-group">
+                                    <label class="form-label">Default Title Template</label>
+                                    <input type="text" class="form-control" value="[Recipe Name] - Easy [Difficulty] Recipe in [Cook Time]!" id="title-template">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Default Description Template</label>
+                                    <textarea class="form-control" rows="4" id="description-template">Learn how to make delicious [Recipe Name] at home! This [difficulty] recipe takes just [cook time] and uses simple ingredients you probably already have. Perfect for [meal type]!
+
+Ingredients:
+[Ingredient List]
+
+Full recipe and instructions: [Website Link]</textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Default Tags</label>
+                                    <input type="text" class="form-control" value="cooking, recipe, food, homemade, kitchen, tutorial" id="default-tags">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Privacy Setting</label>
+                                    <select class="form-control" id="privacy-setting">
+                                        <option value="public">Public</option>
+                                        <option value="unlisted">Unlisted</option>
+                                        <option value="private">Private</option>
+                                    </select>
+                                </div>
+                                <button type="button" class="btn btn--primary">Save Settings</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Upload Queue</h3>
+                            <div class="upload-queue" id="upload-queue">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Page -->
+            <div id="analytics" class="page">
+                <div class="page__header">
+                    <h2>Analytics</h2>
+                    <p class="page__subtitle">Track your video performance and generation metrics.</p>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Videos Generated Over Time</h3>
+                            <div class="chart-container" style="position: relative; height: 300px;">
+                                <canvas id="videosChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Upload Success Rate</h3>
+                            <div class="chart-container" style="position: relative; height: 300px;">
+                                <canvas id="successChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Top Performing Recipes</h3>
+                            <div class="performance-list">
+                                <div class="performance-item">
+                                    <span class="rank">1</span>
+                                    <div class="recipe-info">
+                                        <h4>Classic Spaghetti Carbonara</h4>
+                                        <span class="views">1,547 views</span>
+                                    </div>
+                                </div>
+                                <div class="performance-item">
+                                    <span class="rank">2</span>
+                                    <div class="recipe-info">
+                                        <h4>Fresh Garden Salad</h4>
+                                        <span class="views">892 views</span>
+                                    </div>
+                                </div>
+                                <div class="performance-item">
+                                    <span class="rank">3</span>
+                                    <div class="recipe-info">
+                                        <h4>Homemade Pizza Margherita</h4>
+                                        <span class="views">Not uploaded</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Export Analytics</h3>
+                            <p>Download detailed analytics reports for further analysis.</p>
+                            <div class="export-actions">
+                                <button class="btn btn--secondary">Export CSV</button>
+                                <button class="btn btn--outline">Export PDF</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div id="settings" class="page">
+                <div class="page__header">
+                    <h2>Settings</h2>
+                    <p class="page__subtitle">Configure your application preferences and account settings.</p>
+                </div>
+
+                <div class="settings-sections">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>API Configuration</h3>
+                            <form class="settings-form">
+                                <div class="form-group">
+                                    <label class="form-label">OpenAI API Key</label>
+                                    <input type="password" class="form-control" value="sk-••••••••••••••••••••••••••••••••">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Eleven Labs API Key</label>
+                                    <input type="password" class="form-control" value="••••••••••••••••••••••••••••••••">
+                                </div>
+                                <button type="button" class="btn btn--primary">Update API Keys</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Default Video Settings</h3>
+                            <form class="settings-form">
+                                <div class="form-group">
+                                    <label class="form-label">Default Resolution</label>
+                                    <select class="form-control">
+                                        <option value="1080p">1080p (Full HD)</option>
+                                        <option value="720p">720p (HD)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Default Template</label>
+                                    <select class="form-control">
+                                        <option value="modern">Modern Kitchen</option>
+                                        <option value="rustic">Rustic Home</option>
+                                        <option value="professional">Professional Chef</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Default Voice</label>
+                                    <select class="form-control">
+                                        <option value="sarah">Sarah (Female, American)</option>
+                                        <option value="david">David (Male, British)</option>
+                                    </select>
+                                </div>
+                                <button type="button" class="btn btn--primary">Save Defaults</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Notifications</h3>
+                            <form class="settings-form">
+                                <div class="form-group">
+                                    <div class="checkbox-group">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" checked>
+                                            <span class="checkmark"></span>
+                                            Email notifications for completed videos
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="checkbox-group">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" checked>
+                                            <span class="checkmark"></span>
+                                            Push notifications for upload status
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="checkbox-group">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox">
+                                            <span class="checkmark"></span>
+                                            Weekly analytics report
+                                        </label>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn btn--primary">Update Preferences</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Help & Documentation</h3>
+                            <div class="help-links">
+                                <a href="#" class="help-link" target="_blank">
+                                    <span class="help-icon">📖</span>
+                                    <div>
+                                        <h4>User Guide</h4>
+                                        <p>Complete documentation on using the platform</p>
+                                    </div>
+                                </a>
+                                <a href="#" class="help-link" target="_blank">
+                                    <span class="help-icon">💬</span>
+                                    <div>
+                                        <h4>Support Center</h4>
+                                        <p>Get help from our support team</p>
+                                    </div>
+                                </a>
+                                <a href="#" class="help-link" target="_blank">
+                                    <span class="help-icon">🎥</span>
+                                    <div>
+                                        <h4>Video Tutorials</h4>
+                                        <p>Watch step-by-step tutorial videos</p>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Recipe Detail Modal -->
+    <div class="modal hidden" id="recipe-modal">
+        <div class="modal__backdrop"></div>
+        <div class="modal__content">
+            <div class="modal__header">
+                <h3 id="modal-recipe-name">Recipe Name</h3>
+                <button class="modal__close" id="close-modal">&times;</button>
+            </div>
+            <div class="modal__body">
+                <div class="recipe-details">
+                    <div class="recipe-meta">
+                        <div class="meta-item">
+                            <strong>Cook Time:</strong> <span id="modal-cook-time"></span>
+                        </div>
+                        <div class="meta-item">
+                            <strong>Difficulty:</strong> <span id="modal-difficulty"></span>
+                        </div>
+                        <div class="meta-item">
+                            <strong>Status:</strong> <span id="modal-status"></span>
+                        </div>
+                    </div>
+                    <div class="recipe-section">
+                        <h4>Ingredients</h4>
+                        <ul id="modal-ingredients"></ul>
+                    </div>
+                    <div class="recipe-section">
+                        <h4>Instructions</h4>
+                        <ol id="modal-instructions"></ol>
+                    </div>
+                </div>
+            </div>
+            <div class="modal__footer">
+                <button class="btn btn--secondary" id="edit-recipe-btn">Edit Recipe</button>
+                <button class="btn btn--primary" id="generate-from-modal-btn">Generate Video</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
